@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from characters.models import Character
+
+@admin.register(Character)
+class CharacterAdmin(admin.ModelAdmin):
+    pass
