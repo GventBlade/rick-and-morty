@@ -14,3 +14,48 @@
 2.  **Task Scheduler**: Use Celery as a task scheduler for data synchronization with the Rick & Morty API.
 3.  **Core Stack**: Python, Django/Flask/FastAPI, ORM, PostgreSQL, Git.
 4.  **API Documentation**: All endpoints should be documented via Swagger.
+
+How to run
+
+Create virtual environment:
+python -m venv venv
+
+
+Activate virtual environment:
+
+On Linux/macOS:
+source venv/bin/activate
+
+
+On Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+
+
+On Windows (cmd):
+.\venv\Scripts\activate.bat
+
+
+Install dependencies:
+pip install -r requirements.txt
+
+
+Run database migrations:
+python manage.py migrate
+
+
+Run Redis server (for Celery tasks):
+docker run -d -p 6379:6379 redis
+
+Run Celery worker:
+celery -A rick_and_morty_api worker -l INFO
+
+
+Run Celery beat (for task scheduling):
+celery -A rick_and_morty_api beat -l INFO
+
+Create schedule for syncing data in DB (if applicable):
+
+python manage.py createschedule
+
+Run Django development server:
+python manage.py runserver
