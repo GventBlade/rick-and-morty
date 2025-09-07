@@ -15,47 +15,29 @@
 3.  **Core Stack**: Python, Django/Flask/FastAPI, ORM, PostgreSQL, Git.
 4.  **API Documentation**: All endpoints should be documented via Swagger.
 
-How to run
+How to Run:
 
-Create virtual environment:
-python -m venv venv
-
+Create virtual environment: python -m venv venv
 
 Activate virtual environment:
 
-On Linux/macOS:
-source venv/bin/activate
+On Linux/macOS: source venv/bin/activate
 
+On Windows (PowerShell): .\venv\Scripts\Activate.ps1
 
-On Windows (PowerShell):
-.\venv\Scripts\Activate.ps1
+On Windows (cmd): .\venv\Scripts\activate.bat
 
+Install dependencies: pip install -r requirements.txt
+CREATE new Postgres DB & USER
+COPY .env.sample-> .env and populate
+Run database migrations: python manage.py migrate
 
-On Windows (cmd):
-.\venv\Scripts\activate.bat
+Run Redis server (for Celery tasks): docker run -d -p 6379:6379 redis
 
+Run Celery worker: celery -A rick_and_morty_api worker -l INFO
 
-Install dependencies:
-pip install -r requirements.txt
+Run Celery beat (for task scheduling): celery -A rick_and_morty_api beat -l INFO
 
+Create schedule for syncing data in DB (if applicable): python manage.py createschedule
 
-Run database migrations:
-python manage.py migrate
-
-
-Run Redis server (for Celery tasks):
-docker run -d -p 6379:6379 redis
-
-Run Celery worker:
-celery -A rick_and_morty_api worker -l INFO
-
-
-Run Celery beat (for task scheduling):
-celery -A rick_and_morty_api beat -l INFO
-
-Create schedule for syncing data in DB (if applicable):
-
-python manage.py createschedule
-
-Run Django development server:
-python manage.py runserver
+Run Django development server: python manage.py runserver
